@@ -23,12 +23,11 @@ externalSecrets:
 # for their namespaces.
 networkPolicy:
   enabled: true
-  hostAddresses: [10.42.0.1/32] # the node: the kubelet's probes and Caddy on the host (no Docker range any more)
+  hostAddresses: [10.42.0.1/32] # the node: the kubelet's probes (Caddy's pods come in through meru-baseline's front door)
   fromNamespaces: [shikigami]
   egress: none
   toNamespaces: [shikigami] # ping + final validation (Shikigami's policy lets xolotl in)
-  toAddresses:
-    - { cidr: 192.168.10.110/32, ports: [443] } # Caddy: Gitea, GlitchTip
+  # Caddy (Gitea, GlitchTip) is the Caddy pods: meru-baseline's front-door rule.
 
 # Crash reports (D125): this app's GlitchTip project, which Shikigami made (it predates the marker's own DSN line).
 glitchtip:
